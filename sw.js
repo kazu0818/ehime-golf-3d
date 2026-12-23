@@ -1,5 +1,5 @@
 // 一度開けば、圏外でもコースマップを開けるようにする
-const C = 'ehime-golf-3d-v2';
+const C = 'ehime-golf-3d-v3';
 const CDN = ['https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js', 'https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js'];
 const OWN = ['./', 'data.json', 'photo.jpg', 'manifest.webmanifest', 'icon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll([...OWN, ...CDN])).then(() => self.skipWaiting())));
