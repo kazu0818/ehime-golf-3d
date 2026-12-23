@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><title>愛媛ゴルフ倶楽部 3Dコースマップ</title>
-<meta name="claude:search" content="愛媛ゴルフ倶楽部のキング・プリンス・クィーン27ホールを回して見られる3Dコースマップ。グリーンの手前・中央・奥までの距離と高低差を表示し、地図をタップすると狙い点までの距離も測れる。スマホのGPSに対応。ゴルフ距離計、GPSナビ、コースガイド、golf rangefinder。">
+<meta name="claude:search" content="愛媛ゴルフ倶楽部のキング・プリンス・クィーン27ホールを3Dで見られるゴルフナビ。グリーンの手前・中央・奥、ピン、バンカーや池までの距離、高低差、おすすめの番手を表示し、飛距離の計測とスコア記録もできる。スマホのGPSに対応。ゴルフ距離計、コースガイド、golf GPS rangefinder。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -15,43 +15,51 @@ button[aria-pressed=true]{background:var(--on);color:var(--onink);border-color:v
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-#app{height:100vh;height:100dvh;min-height:560px;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
-header{padding:8px 12px;display:grid;gap:6px;border-bottom:1px solid var(--line)}
-.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}#cs{flex:1;display:flex;gap:4px}#cs button{flex:1;padding:0 4px}
-#hs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}#hs button{padding:0;font-size:17px;min-height:44px}
+#app{height:100vh;height:100dvh;min-height:540px;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);position:relative}
+header{padding:6px 8px;display:grid;grid-template-columns:48px minmax(0,1fr) 48px 50px;gap:5px;border-bottom:1px solid var(--line)}header button{padding:0}#unit{font-size:14px}
+#hole{line-height:1.2;min-height:50px}#hole strong{font-size:20px}#hole span{display:block;font-size:14px;color:var(--sub);white-space:nowrap}
+#pick{position:absolute;z-index:3;left:0;right:0;top:63px;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 8px 14px;display:grid;gap:4px;box-shadow:0 10px 24px #0004}#pick[hidden]{display:none}#pick h2{font-size:16px;margin:4px 0 0}
+#pick div{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}#pick button{padding:0;font-size:18px;min-height:46px}
 #stage{position:relative;background:var(--sky);touch-action:none;overflow:hidden}#stage canvas{display:block;position:absolute;inset:0}
-#info{position:absolute;left:10px;top:10px;background:var(--bg);border-radius:8px;padding:5px 11px;font-size:14px;line-height:1.35;pointer-events:none}#info strong{font-size:18px}
-#views{position:absolute;right:10px;top:10px;display:grid;gap:6px}#views button{font-size:14px;padding:0 10px}
-#tip{position:absolute;left:10px;right:10px;bottom:10px;width:fit-content;max-width:calc(100% - 20px);background:var(--bg);border-radius:8px;padding:7px 12px;font-size:15px;pointer-events:none}#tip:empty{display:none}#tip b{font-size:26px;line-height:1}
-#pan{padding:8px 12px 12px;border-top:1px solid var(--line);display:grid;gap:8px}
-#dist{display:grid;grid-template-columns:1fr 1.5fr 1fr;align-items:end;text-align:center}#dist span{display:block;font-size:14px;color:var(--sub)}#dist b{font-size:36px;line-height:1}#dist .c b{font-size:62px;color:var(--red)}
-#sub{font-size:14px;text-align:center;color:var(--sub)}#sub b{color:var(--ink);font-size:19px}
-#act button{flex:1;padding:0 4px;white-space:nowrap;font-size:15px}#gps{flex:1.6!important}
-#msg{font-size:14px;margin:0;padding:8px 10px;border-radius:8px;border:1px solid var(--red)}#msg:empty{display:none}
-@media(min-width:900px){#app{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 370px}#stage{grid-area:1/1/3/2}header{border-left:1px solid var(--line);padding:14px}h1{font-size:16px}#pan{border-left:1px solid var(--line);align-content:start;padding:18px 14px;gap:14px}#dist .c b{font-size:84px}#dist b{font-size:46px}}
+.fl{position:absolute;top:8px;display:grid;gap:5px}.fl button{font-size:14px;padding:0 10px;min-height:44px}#me{left:8px}#views{right:8px}
+#tip{position:absolute;left:8px;right:8px;bottom:8px;width:fit-content;max-width:calc(100% - 16px);background:var(--bg);border-radius:8px;padding:6px 12px;font-size:15px;pointer-events:none}#tip:empty{display:none}#tip b{font-size:26px;line-height:1}
+#pan{border-top:1px solid var(--line);display:grid;gap:4px;padding-top:6px}#pan>*{margin-inline:10px}
+#dist{display:grid;grid-template-columns:1fr 1.5fr 1fr;align-items:end;text-align:center}#dist span{display:block;font-size:14px;line-height:1.3;color:var(--sub)}#dist b{font-size:34px;line-height:1}#dist .c b{font-size:60px;line-height:.95;color:var(--red)}
+#sub{font-size:14px;text-align:center;color:var(--sub)}#sub b{color:var(--ink);font-size:20px}
+#box{min-height:54px;max-height:min(236px,34vh);overflow-y:auto;font-size:15px}
+#tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:2px 0 0!important;border-top:1px solid var(--line)}#tabs button{border:0;border-radius:0;padding:0;font-size:14px;min-height:50px}
+#msg{font-size:14px;margin-block:0;padding:7px 10px;border-radius:8px;border:1px solid var(--red)}#msg:empty{display:none}
+.rec{display:flex;align-items:center;gap:8px}.rec p{margin:0;flex:1;line-height:1.3}.rec p b{font-size:28px;line-height:1}.chips{display:flex;gap:5px;overflow-x:auto;padding:6px 0 2px}.chips button{flex:none;min-width:50px;padding:0 8px}
+.hz{display:grid;grid-template-columns:18px minmax(0,1fr) 58px 58px;gap:6px;align-items:baseline;padding:5px 0;border-top:1px solid var(--line)}.hz:first-child{border:0;color:var(--sub);font-size:14px}.hz i{width:16px;height:16px;border-radius:50%;align-self:center;border:1px solid #0006}.hz b{font-size:23px;line-height:1.1;text-align:right}.hz span:nth-child(n+3){text-align:right}
+#prof{display:block;width:100%;height:118px}#prof text{font:14px "Zen Kaku Gothic New",sans-serif;fill:var(--ink)}
+.st{display:grid;grid-template-columns:46px 44px 34px 44px;align-items:center;gap:2px;font-size:14px;text-align:center}.st button{padding:0;font-size:20px}.st b{font-size:32px;line-height:1}.two{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
+.card{width:100%;border-collapse:collapse;margin:8px 0 4px;text-align:center;table-layout:fixed}.card td,.card th{padding:3px 0;border:1px solid var(--line);font-weight:500;font-size:14px}.card .on{background:var(--on);color:var(--onink)}
+.cl{display:grid;grid-template-columns:50px 92px minmax(0,1fr);gap:8px;align-items:center;padding:3px 0}.cl input{font:inherit;font-size:18px;width:100%;height:44px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.cl button{font-size:14px;justify-self:start}
+.note{font-size:14px;color:var(--sub);margin:4px 0}
+@media(min-width:900px){#app{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 380px}#stage{grid-area:1/1/3/2}header{border-left:1px solid var(--line)}#pick{left:auto;width:379px}#pan{border-left:1px solid var(--line);grid-template-rows:auto auto auto auto minmax(0,1fr);padding-top:14px}#box{max-height:none;order:2}#tabs{border-bottom:1px solid var(--line);order:1;margin:8px 0!important}#dist .c b{font-size:82px}#dist b{font-size:44px}}
 </style>
 <div id="app">
-<header><div class="row"><h1 style="flex:1">愛媛ゴルフ倶楽部 3Dコースマップ</h1><button id="unit" aria-label="距離の単位を切り替え">ヤード</button></div>
-<div id="cs" role="group" aria-label="コース"></div><div id="hs" role="group" aria-label="ホール"></div></header>
-<div id="stage"><div id="info"></div><div id="views" role="group" aria-label="見る向き"><button data-v="hole">ホール</button><button data-v="top">真上</button><button data-v="eye">目線</button><button data-v="all">全体</button></div><div id="tip">3Dデータを読み込み中…</div></div>
+<header><button id="prev" aria-label="前のホール">◀</button><button id="hole" aria-expanded="false" aria-controls="pick"><strong>愛媛ゴルフ倶楽部</strong><span>3Dコースマップ</span></button><button id="next" aria-label="次のホール">▶</button><button id="unit">ヤード</button></header>
+<div id="pick" hidden></div>
+<div id="stage"><div id="me" class="fl"><button id="gps" aria-pressed="false">GPSで測る</button><button id="put" aria-pressed="false">地図で立つ</button></div><div id="views" class="fl" role="group" aria-label="見る向き"><button data-v="hole">ホール</button><button data-v="top">真上</button><button data-v="grn">グリーン</button><button data-v="eye">目線</button><button data-v="all">全体</button></div><div id="tip">3Dデータを読み込み中…</div></div>
 <div id="pan"><p id="msg" role="status"></p>
 <div id="dist"><div><span>手前</span><b class="n" id="df">–</b></div><div class="c"><span id="org">グリーン中央まで</span><b class="n" id="dc">–</b></div><div><span>奥</span><b class="n" id="db">–</b></div></div>
-<div id="sub"></div>
-<div class="row" id="act"><button id="gps" aria-pressed="false">GPSで測る</button><button id="put" aria-pressed="false">地図で立つ</button><button id="shot" aria-pressed="false">飛距離</button></div></div>
+<div id="sub"></div><div id="box"></div>
+<div id="tabs" role="group" aria-label="表示の切り替え"><button data-t="d">距離</button><button data-t="h">ハザード</button><button data-t="e">高低</button><button data-t="s">スコア</button><button data-t="c">クラブ</button></div></div>
 </div>
 <style>
 #how{padding:28px 16px 40px;max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 36px}#how ul{margin:0;padding-left:1.2em}#how li{margin-bottom:6px}
 </style>
 <section id="how">
-<div><h2>使い方</h2><ul><li>「GPSで測る」を押すと、今いる所からグリーンの手前・中央・奥までの距離が出る。</li><li>地図をタップすると、そこまでの距離と、そこからグリーンまでの残りが出る。</li><li>GPSがないときは「地図で立つ」を押し、自分の位置をタップする。</li><li>「飛距離」は打つ場所で押す。ボールの所まで歩くと、打った所からの距離が出る。</li><li>1本指で回転、2本指で拡大と移動。</li></ul></div>
-<div><h2>距離の精度</h2><ul><li>スマホのGPSは、空が開けた場所でも数m（5ヤード前後）ずれる。木の下ではさらに大きくなる。画面の「誤差」を目安にする。</li><li>旗の位置は日によって変わる。表示は手前・中央・奥で、ピンまでの距離ではない。</li><li>「高低差込み」は、上りの分を足し下りの分を引いただけの目安。風や気温は入れていない。</li><li>競技で使うときは、その日の競技規定を確認する。高低差の表示は認められないことがある。</li></ul></div>
-<div><h2>元にしたデータ</h2><ul><li>出典：国土地理院（地理院タイル）。地形は標高タイル（DEM1A）を4m間隔に、写真は空中写真を加工した。写真は冬枯れの時期のもので、今の様子と違うことがある。</li><li>グリーンの形は写真から読み取った。改修されていれば実際と違う。</li><li>ティーの位置と打つ方向の線は、写真とコース図からの推定。線の長さは公表ヤードと最大32ヤード違う。</li><li>木の高さは仮のもの。高さの見た目は1.4倍に強調している。黄色い線は、グリーン中央まで100・150・200ヤードの位置。</li><li>ヤード数とハンデは予約サイトの掲載値。倶楽部の公式アプリではなく、個人用に作ったもの。</li><li>現在地はこの端末の中だけで使い、どこにも送らない。</li></ul></div>
+<div><h2>使い方</h2><ul><li>「GPSで測る」を押すと、今いる所からの距離に変わる。グリーンまで来て次のティーへ進むと、ホールも自動で切り替わる。</li><li>地図をタップすると、そこまでの距離と、そこからグリーンまでの残りが出る。</li><li>「グリーン」の画面でグリーンの上をタップすると、旗の位置を置ける。翌日には消える。</li><li>「飛距離を測る」は打つ場所で押す。ボールの所で番手を選ぶと記録され、クラブの画面に平均が出る。</li><li>GPSがないときは「地図で立つ」を押し、自分の位置をタップする。</li><li>携帯用に公開したページは、電波のある所で一度開いておけば、圏外でも開ける。</li><li>1本指で回転、2本指で拡大と移動。</li></ul></div>
+<div><h2>数字の見方</h2><ul><li>スマホのGPSは、空が開けた場所でも数m（5ヤード前後）ずれる。木の下ではさらに大きくなる。</li><li>「高低差込み」は、上りの分を足し下りの分を引いただけの目安。風や気温は入れていない。</li><li>番手の飛距離は、はじめは仮の値。クラブの画面で自分の飛距離に直す。</li><li>グリーンの傾きは、全体としてどちらへ低いかの目安。細かいうねりは分からない。</li><li>競技で使うときは、その日の競技規定を確認する。高低差、番手、傾きの表示は認められないことがある。</li></ul></div>
+<div><h2>元にしたデータ</h2><ul><li>出典：国土地理院（地理院タイル）。地形は標高タイル（DEM1A）を4m間隔に、写真は空中写真を加工した。写真は冬枯れの時期のもので、今の様子と違うことがある。</li><li>グリーン、バンカー、池の形は写真と標高データから読み取った。改修されていれば実際と違い、読み落としもありうる。</li><li>ティーの位置と打つ方向の線は、写真とコース図からの推定。線の長さは公表ヤードと最大32ヤード違う。</li><li>木の高さは仮のもの。高さの見た目は1.4倍に強調している。黄色い線は、グリーン中央まで100・150・200ヤードの位置。</li><li>ヤード数とハンデは予約サイトの掲載値。倶楽部の公式アプリではなく、個人用に作ったもの。</li><li>現在地、スコア、飛距離はこの端末の中だけで使い、どこにも送らない。ブラウザの閲覧データを消すと、記録も消える。</li></ul></div>
 </section>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>{
 const $=i=>document.getElementById(i),say=t=>$('tip').textContent=t;
-const store={get(){try{return JSON.parse(localStorage.getItem('egc')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('egc',JSON.stringify(o))}catch(e){}}};
+const store={get(){try{return JSON.parse(localStorage.getItem('egc2')||'{}')}catch(e){return{}}},set(o){try{localStorage.setItem('egc2',JSON.stringify(o))}catch(e){}}};
 if(!window.THREE)say('3Dの部品を読み込めませんでした。通信環境を確認して開き直してください。');
 else fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(run).catch(e=>{console.error(e);say('コースのデータを読み込めませんでした。開き直してください。')});
 function run(rec){
@@ -62,12 +70,27 @@ const CN={K:'キング',P:'プリンス',Q:'クィーン'},YD=.9144;
 const LA0=33.5660,LO0=132.6450,KX=92853,KY=110923,en=(la,lo)=>[(lo-LO0)*KX,(la-LA0)*KY];
 const ele=(e,n)=>{const x=Math.max(0,Math.min(W-1.001,(e-D.e0)/ST)),y=Math.max(0,Math.min(Hh-1.001,(D.n0-n)/ST)),i=x|0,j=y|0,f=x-i,g=y-j,q=j*W+i;return Z[q]*(1-f)*(1-g)+Z[q+1]*f*(1-g)+Z[q+W]*(1-f)*g+Z[q+W+1]*f*g};
 const hyp=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
-const S={c:'K',h:1,u:'yd',mode:'tee',pos:null,acc:0,aim:null,put:false,mark:null,v:'hole',...(o=>({c:CN[o.c]?o.c:'K',h:o.h>=1&&o.h<=9?o.h:1,u:o.u==='m'?'m':'yd'}))(store.get())};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+// 保存する物: ホール・単位・番手・打った記録・スコア・過去のラウンド・旗（その日だけ）
+const DC=[['1W',220],['5W',190],['4U',175],['5I',165],['6I',155],['7I',145],['8I',135],['9I',125],['PW',110],['AW',95],['SW',80]],o0=store.get(),num=(x,a,b)=>Number.isFinite(+x)&&+x>=a&&+x<=b;
+const P={clubs:DC.map(([n,d])=>[n,num(o0.clubs?.[n],10,400)?+o0.clubs[n]:d]),own:!!o0.own,shots:Array.isArray(o0.shots)?o0.shots.filter(x=>x&&num(x.d,1,500)).slice(-300):[],score:o0.score&&typeof o0.score==='object'?o0.score:{},hist:Array.isArray(o0.hist)?o0.hist.slice(-30):[],pins:o0.pins?.day===today()?o0.pins:{day:today()}};
+const S={c:CN[o0.c]?o0.c:'K',h:o0.h>=1&&o0.h<=9?+o0.h:1,u:o0.u==='m'?'m':'yd',mode:'tee',pos:null,acc:0,aim:null,put:false,mark:null,v:'hole',tab:'d'};
+const save=()=>store.set({c:S.c,h:S.h,u:S.u,clubs:Object.fromEntries(P.clubs),own:P.own,shots:P.shots,score:P.score,hist:P.hist,pins:P.pins});
+let seen=false,refit=false,boxKey='',live=false,hold=false,tm=0;const note=t=>{$('msg').textContent=t;clearTimeout(tm);tm=setTimeout(()=>{if($('msg').textContent===t)$('msg').textContent=''},6000)};
+for(const [e,v] of[['pointerdown',true],['pointerup',false],['pointercancel',false]])addEventListener(e,x=>{if(v)hold=$('box').contains(x.target);else setTimeout(()=>hold=false,60)},true);
+const HZ=rec.filter(r=>r.k==='haz'),key=o=>o.c+o.h;
 const cur=()=>holes.find(o=>o.c===S.c&&o.h===S.h),grn=o=>o.line[o.line.length-1],un=()=>S.u==='yd'?'ヤード':'m',f=m=>Math.round(S.u==='yd'?m/YD:m);
-const at=()=>S.pos||cur().line[0];
+const at=()=>S.pos||cur().line[0],pin=o=>P.pins[key(o)]||grn(o);
 // グリーンの縁: 中心から10度ごとの半径
 const rad=(o,a)=>{const x=((a/(Math.PI/18))%36+36)%36,i=x|0,t=x-i;return o.rad[i]*(1-t)+o.rad[(i+1)%36]*t};
-function edges(o,p){const g=grn(o),d=hyp(p,g),a=Math.atan2(p[0]-g[0],p[1]-g[1]);return{d,f:Math.max(0,d-rad(o,a)),b:d+rad(o,a+Math.PI),on:d<rad(o,a)}}
+function edges(o,p){const g=grn(o),d=hyp(p,g),a=Math.atan2(p[0]-g[0],p[1]-g[1]);return{d:hyp(p,pin(o)),f:Math.max(0,d-rad(o,a)),b:d+rad(o,a+Math.PI),on:d<rad(o,a)}}
+// 線に沿った位置: s=ティーからの長さ, off=右が＋, i=区間
+function along(L,p){let b=null,s=0;for(let i=1;i<L.length;i++){const a=L[i-1],c=L[i],l=hyp(a,c),dx=(c[0]-a[0])/l,dy=(c[1]-a[1])/l,t=Math.max(0,Math.min(l,(p[0]-a[0])*dx+(p[1]-a[1])*dy)),d=Math.hypot(a[0]+dx*t-p[0],a[1]+dy*t-p[1]);if(!b||d<b.d)b={d,s:s+t,off:(p[0]-a[0])*dy-(p[1]-a[1])*dx,i};s+=l}return b}
+const rest=(o,p)=>{const L=o.line,q=along(L,p);if(hyp(p,pin(o))<130)return[p,pin(o)];return[p,...L.slice(q.i,-1).filter(w=>hyp(w,p)>25),pin(o)]};
+function hazards(o,p){const L=o.line,me=along(L,p),g=grn(o),u=L[L.length-2],gl=hyp(u,g),ux=(g[0]-u[0])/gl,uy=(g[1]-u[1])/gl,R=[];for(const z of HZ){if(!z.hs.includes(key(o)))continue;let q=z.p;if(z.t==='w')q=q.filter(w=>along(L,w).d<45);if(!q.length)continue;const c=[q.reduce((a,w)=>a+w[0],0)/q.length,q.reduce((a,w)=>a+w[1],0)/q.length],k=along(L,c),ds=q.map(w=>hyp(w,p)),mx=Math.max(...ds);let pos;
+ if(z.g){const x=c[0]-g[0],y=c[1]-g[1],f=x*ux+y*uy,s=x*uy-y*ux;pos='グリーン'+(Math.abs(s)>=Math.abs(f)?(s>0?'右':'左'):f>0?'奥':'手前')}else pos=Math.abs(k.off)<8?'正面':k.off>0?'右':'左';
+ if(!z.g&&k.s<me.s-5)continue;R.push({z,c,pos,a:Math.min(...ds),b:mx,far:q[ds.indexOf(mx)]})}return R.sort((a,b)=>a.a-b.a)}
+function club(o,p,to){const dz=ele(...to)-ele(...p),t=Math.max(0,hyp(p,to)+dz)/YD,C=[...P.clubs].sort((a,b)=>b[1]-a[1]),tee=hyp(p,o.line[0])<25&&o.par>3;if(t>C[0][1])return{n:tee?C[0][0]:C[1][0],d:tee?C[0][1]:C[1][1],k:'over'};const L=tee?C:C.slice(1);if(t<C[C.length-1][1]*.8)return{n:C[C.length-1][0],d:C[C.length-1][1],k:'soft'};const b=L.reduce((a,c)=>Math.abs(c[1]-t)<Math.abs(a[1]-t)?c:a);return{n:b[0],d:b[1],k:''}}
 // ── 3D
 const VE=1.4,BZ=70,wy=z=>(z-BZ)*VE,V=(e,n,up=0)=>new THREE.Vector3(e,wy(ele(e,n))+up,-n);
 const st=$('stage'),rd=new THREE.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));st.prepend(rd.domElement);
@@ -95,41 +118,77 @@ function flag(p,s){const a=mesh(new THREE.CylinderGeometry(.35*s,.35*s,16*s,6),0
 const ring=(o,off)=>[...Array(37).keys()].map(i=>{const a=i*Math.PI/18,r=o.rad[i%36]+off,g=grn(o);return[g[0]+Math.sin(a)*r,g[1]+Math.cos(a)*r]});
 function scene(){clear(G);const all=S.v==='all';
  if(all)for(const o of holes){G.add(ribbon(bend(o),5,{K:0x19b6e8,P:0xffd21f,Q:0xff6ac0}[o.c],2),tag(CN[o.c][0]+o.h,'rgba(18,26,16,.9)','#fff',grn(o),6,17))}
- else{const o=cur(),L=bend(o),g=grn(o);G.add(ribbon(L,2.4,0xffffff,1,.85),ribbon(ring(o,1),2.6,0xe02a1f,1),...flag(g,1),mesh(new THREE.BoxGeometry(8,.8,3),0x1f5fd0,o.line[0],1),tag('ティー','rgba(31,95,208,.95)','#fff',o.line[0],5,25));
-  for(const d of[100,150,200]){const r=d*YD;for(let i=L.length-1;i>0;i--)if(hyp(L[i-1],g)>r){if(hyp(L[0],g)<r+18)break;const a0=Math.atan2(L[i][0]-g[0],L[i][1]-g[1]),w=22/r,A=[...Array(13).keys()].map(k=>{const a=a0-w+k*w/6;return[g[0]+Math.sin(a)*r,g[1]+Math.cos(a)*r]});G.add(ribbon(A,1.8,0xffe600,1),tag(d+'y','rgba(255,230,0,.95)','#121a10',A[12],1,18));break}}}
+ else{const o=cur(),L=bend(o),g=grn(o),pn=pin(o);const cl=S.v==='grn';if(!cl)G.add(ribbon(L,2.4,0xffffff,1,.85));G.add(ribbon(ring(o,cl?.3:1),cl?.7:2.6,0xe02a1f,1),...flag(pn,1),mesh(new THREE.BoxGeometry(8,.8,3),0x1f5fd0,o.line[0],1),tag('ティー','rgba(31,95,208,.95)','#fff',o.line[0],5,25));
+  if(cl){G.add(mesh(new THREE.CylinderGeometry(.8,.8,.3,20),0xe02a1f,pn,.8),tag(P.pins[key(o)]?'ピン':'中央','rgba(224,42,31,.95)','#fff',pn,1.5,20));const [a,b]=o.tilt,m=Math.hypot(a,b);if(m>.005){const x=-a/m,y=-b/m,T=[g[0]+x*9,g[1]+y*9],w=2.6;G.add(ribbon(dens([[g[0]-x*8,g[1]-y*8],T],1),.8,0xffffff,.6),ribbon([[T[0]-x*3-y*w,T[1]-y*3+x*w],T],.8,0xffffff,.6),ribbon([T,[T[0]-x*3+y*w,T[1]-y*3-x*w]],.8,0xffffff,.6),tag('低い方 '+(m*100).toFixed(1)+'%','rgba(255,255,255,.92)','#121a10',[g[0]+x*13,g[1]+y*13],1,20))}}
+  else for(const d of[100,150,200]){const r=d*YD;for(let i=L.length-1;i>0;i--)if(hyp(L[i-1],g)>r){if(hyp(L[0],g)<r+18)break;const a0=Math.atan2(L[i][0]-g[0],L[i][1]-g[1]),w=22/r,A=[...Array(13).keys()].map(k=>{const a=a0-w+k*w/6;return[g[0]+Math.sin(a)*r,g[1]+Math.cos(a)*r]});G.add(ribbon(A,1.8,0xffe600,1),tag(d+'y','rgba(255,230,0,.95)','#121a10',A[12],1,18));break}}}
  marks()}
 function marks(){clear(M);const p=S.pos;
  if(p){M.add(mesh(new THREE.SphereGeometry(3.2,16,12),0x0b6cff,p,3,{depthTest:false}),mesh(new THREE.SphereGeometry(4.4,16,12),0xffffff,p,3,{depthTest:false}));M.children[0].renderOrder=8;M.children[1].renderOrder=7;
   if(S.mode==='gps'&&S.acc>4&&S.acc<150){const A=[...Array(41).keys()].map(i=>[p[0]+Math.cos(i*Math.PI/20)*S.acc,p[1]+Math.sin(i*Math.PI/20)*S.acc]);M.add(ribbon(A,1.2,0x0b6cff,1.2,.8))}}
  if(S.v==='eye')M.children.forEach(m=>m.visible=false);
- const a=at(),g=grn(cur());if(S.v!=='all'){if(S.aim){M.add(ribbon(dens([a,S.aim]),1.8,0xff8a1f,1.6),ribbon(dens([S.aim,g]),1.8,0xff8a1f,1.6),mesh(new THREE.SphereGeometry(2.6,14,10),0xff8a1f,S.aim,2.4))}else if(p)M.add(ribbon(dens([a,g]),1.8,0x0b6cff,1.4))}
+ const o=cur(),a=at(),g=pin(o);if(S.v!=='all'){
+  if(S.tab==='h'){let n=0;for(const h of hazards(o,a)){M.add(ribbon([...h.z.p,h.z.p[0]],1.8,h.z.t==='w'?0x2f9bff:0xe02a1f,1.2));if(S.v!=='eye'&&(!h.z.g||S.v==='grn')&&n++<7)M.add(tag(String(f(h.b)),h.z.t==='w'?'rgba(20,95,190,.95)':'rgba(190,30,22,.95)','#fff',h.far,2,20))}}
+  else if(S.v!=='grn'){const C=[...P.clubs].sort((x,y)=>y[1]-x[1]),tee=hyp(a,o.line[0])<25&&o.par>3,[cn,cy]=C[tee?0:1],r=cy*YD;if(hyp(a,g)>r+15){const Q=dens(rest(o,a),3),q=Q.find(q=>hyp(q,a)>=r);if(q){const t=Math.atan2(q[0]-a[0],q[1]-a[1]),w=26/r,A=[...Array(13).keys()].map(k=>{const s=t-w+k*w/6;return[a[0]+Math.sin(s)*r,a[1]+Math.cos(s)*r]});M.add(ribbon(A,2.2,0xffffff,1.4),tag(cn+' '+f(r),'rgba(18,26,16,.92)','#fff',A[12],2,19))}}}if(S.aim){M.add(ribbon(dens([a,S.aim]),1.8,0xff8a1f,1.6),ribbon(dens([S.aim,g]),1.8,0xff8a1f,1.6),mesh(new THREE.SphereGeometry(2.6,14,10),0xff8a1f,S.aim,2.4))}else if(p)M.add(ribbon(dens([a,g]),1.8,0x0b6cff,1.4))}
  if(S.mark&&p)M.add(ribbon(dens([S.mark,a]),1.8,0x9b2fd6,1.8),tag('打った所','rgba(130,32,190,.95)','#fff',S.mark,4,22));draw()}
 function draw(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;const k=2*Math.tan(cam.fov*Math.PI/360)/uh;for(const g of[G,M])for(const m of g.children)if(m.isSprite)m.scale.set(m.userData.px*m.userData.r*k,m.userData.px*k,1);rd.render(sc,cam)})}
 // ── 見る向き
-function view(v){const was=S.v;S.v=v;document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if((was==='all')!==(v==='all')||!G.children.length)scene();else marks();
- const o=cur(),g=grn(o),a=v==='eye'||S.pos?at():o.line[0],l=Math.max(60,hyp(a,g)),ux=(g[0]-a[0])/l,uy=(g[1]-a[1])/l,asp=cam.aspect,tn=Math.tan(cam.fov*Math.PI/360);trees.visible=v!=='top';
+function view(v){const was=S.v;S.v=v;document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));if(was!==v&&(was==='all'||v==='all'||was==='grn'||v==='grn')||!G.children.length)scene();else marks();
+ const o=cur(),g=grn(o),a=v==='eye'||S.pos?at():o.line[0],l=Math.max(60,hyp(a,g)),ux=(g[0]-a[0])/l,uy=(g[1]-a[1])/l,asp=cam.aspect,tn=Math.tan(cam.fov*Math.PI/360);trees.visible=v!=='top'&&v!=='grn';
  if(v==='all'){const d=1750*Math.max(1,1.02/asp);oc.target.set(20,60,-10);cam.position.set(20,60+d*.93,-10+d*.36)}
+ else if(v==='grn'){const T=V(...g),d=72/(2*tn*Math.min(1,asp));oc.target.copy(T);cam.position.set(T.x-ux*d*.02,T.y+d,T.z+uy*d*.02)}
  else if(v==='eye'){const h=V(a[0]-ux*14,a[1]-uy*14,9);cam.position.copy(h);oc.target.copy(V(a[0]+ux*l*.55,a[1]+uy*l*.55,4))}
  else{let lo=1e9,hi=-1e9,sd=0;for(const p of[...bend(o),a]){const x=p[0]-a[0],y=p[1]-a[1],t=x*ux+y*uy,s=Math.abs(-x*uy+y*ux);if(S.pos&&t<-20&&v==='hole')continue;lo=Math.min(lo,t);hi=Math.max(hi,t);sd=Math.max(sd,s)}const mid=(lo+hi)/2,len=hi-lo+(v==='top'?45:70),c=[a[0]+ux*mid,a[1]+uy*mid],T=V(...c),el=v==='top'?1.553:.72,d=Math.max(len*(v==='top'?1:.8)/(2*tn),(sd+45)/(tn*asp));oc.target.copy(T);cam.position.set(T.x-ux*d*Math.cos(el),T.y+d*Math.sin(el),T.z+uy*d*Math.cos(el))}
- if(v!=='eye'){const e=cam.position;if(Math.abs(e.x)<720&&e.z>-840&&e.z<760)e.y=Math.max(e.y,wy(ele(e.x,-e.z))+12)}oc.update();draw()}
+ if(v!=='eye'&&v!=='grn'){const e=cam.position;if(Math.abs(e.x)<720&&e.z>-840&&e.z<760)e.y=Math.max(e.y,wy(ele(e.x,-e.z))+12)}oc.update();draw()}
 // ── 数字
 const sg=x=>(x>=.5?'上り ':x<=-.5?'下り ':'')+(Math.abs(x)<.5?'ほぼ平ら':Math.abs(x).toFixed(0)+' m');
-function nums(){const o=cur(),p=at(),E=edges(o,p),g=grn(o),dz=ele(...g)-ele(...p);
+const el=(h)=>{const t=document.createElement('template');t.innerHTML=h;return t.content};
+function nums(){const o=cur(),p=at(),E=edges(o,p),g=pin(o),dz=ele(...g)-ele(...p),pinned=!!P.pins[key(o)],pl=Math.max(0,E.d+dz);
  $('df').textContent=E.on?'–':f(E.f);$('dc').textContent=f(E.d);$('db').textContent=f(E.b);
- $('org').textContent=(S.mode==='gps'&&S.pos?'現在地':S.pos?'立った所':'バックティー')+'→中央';
- const s=$('sub');s.textContent='';const add=(t,b)=>{const x=document.createElement(b?'b':'span');if(b)x.className='n';x.textContent=t;s.append(x)};
- if(S.mark&&S.pos){add('打った所から ');add(f(hyp(S.mark,p)),1);add(' '+un()+'　')}
- add(sg(dz)+'　高低差込み ');add(f(Math.max(0,E.d+dz)),1);if(S.mode==='gps'&&S.pos)add('　誤差 ±'+Math.round(S.acc)+' m');
- const y=o.y.map(v=>S.u==='yd'?v:Math.round(v*YD));$('info').innerHTML=`<strong>${CN[o.c]} ${o.h}番</strong>　Par ${o.par}<br>Back ${y[0]}　Reg ${y[1]}　Ladies ${y[2]}<br>ハンデ ${o.hd}`;
- const t=$('tip');t.textContent='';if(S.aim){const a=hyp(p,S.aim),r=edges(o,S.aim),z=ele(...S.aim)-ele(...p);t.innerHTML=`狙い点まで <b class="n">${f(a)}</b> ${un()}（${sg(z)}）<br>そこから中央まで <b class="n">${f(r.d)}</b> ${un()}`}else if(S.put)t.textContent='自分がいる場所をタップしてください';else if(S.v==='all')t.textContent='ホールの番号をタップすると、そのホールへ移る';else t.textContent='地図をタップすると、そこまでの距離が出る'}
-function ui(){$('unit').textContent=un();$('unit').setAttribute('aria-label','距離の単位：'+un()+'。押すと切り替え');for(const b of $('cs').children)b.setAttribute('aria-pressed',b.dataset.c===S.c);for(const b of $('hs').children)b.setAttribute('aria-pressed',+b.dataset.h===S.h);$('gps').setAttribute('aria-pressed',S.mode==='gps');$('gps').textContent=S.mode==='gps'?(S.pos?'GPS測定中':'GPS待ち'):'GPSで測る';$('put').setAttribute('aria-pressed',S.put||S.mode==='put');$('shot').setAttribute('aria-pressed',!!S.mark);store.set({c:S.c,h:S.h,u:S.u});nums()}
-function go(c,h){S.c=c;S.h=h;S.aim=null;if(S.mode==='put'){S.mode='tee';S.pos=null;S.mark=null}if(S.v==='all')S.v='hole';clear(G);ui();view(S.v)}
-$('cs').innerHTML=Object.entries(CN).map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('');$('hs').innerHTML=[1,2,3,4,5,6,7,8,9].map(h=>`<button data-h="${h}" aria-label="${h}番ホール">${h}</button>`).join('');
-for(const b of $('cs').children)b.onclick=()=>go(b.dataset.c,S.h);for(const b of $('hs').children)b.onclick=()=>go(S.c,+b.dataset.h);
-document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>{S.aim=b.dataset.v==='all'?null:S.aim;view(b.dataset.v);nums()});
+ $('org').textContent=(S.mode==='gps'&&S.pos?'現在地':S.pos?'立った所':'バックティー')+(pinned?'→ピン':'→中央');
+ $('sub').innerHTML=`${sg(dz)}　高低差込み <b class="n">${f(pl)}</b> ${un()}${S.mode==='gps'&&S.pos?`　誤差 ±${Math.round(S.acc)} m`:''}`;
+ const y=o.y.map(v=>S.u==='yd'?v:Math.round(v*YD));$('hole').innerHTML=`<strong>${CN[o.c]} ${o.h}番</strong>　Par ${o.par}<span>B ${y[0]}　R ${y[1]}　L ${y[2]}</span>`;
+ const t=$('tip');t.textContent='';if(S.aim&&S.v!=='all'){const a=hyp(p,S.aim),z=ele(...S.aim)-ele(...p);t.innerHTML=`狙い点まで <b class="n">${f(a)}</b> ${un()}（${sg(z)}）<br>そこから${pinned?'ピン':'中央'}まで <b class="n">${f(hyp(S.aim,g))}</b> ${un()}`}else if(S.put)t.textContent='自分がいる場所をタップしてください';else if(S.v==='all')t.textContent='ホールの番号をタップすると、そのホールへ移る';else if(S.v==='grn')t.textContent=pinned?'旗を置き直すには、グリーンをタップ':'グリーンをタップすると、旗の位置を置ける';else if(S.tab==='h')t.textContent='数字は、そこを越えるのに必要な距離';else t.textContent='地図をタップすると、そこまでの距離が出る';box()}
+const avg=n=>{const a=P.shots.filter(x=>x.c===n).slice(-10);return a.length?{v:a.reduce((s,x)=>s+x.d,0)/a.length,n:a.length}:null};
+
+function box(){const b=$('box'),o=cur(),p=at(),T=S.tab;if(live&&(hold||T==='s'||T==='c'))return;$('dist').hidden=$('sub').hidden=T==='s'||T==='c';$('dist').style.display=$('dist').hidden?'none':'';
+ if(T==='d'){const c=club(o,p,S.aim||pin(o));let h;
+  if(S.mark&&S.pos){h=`<div class="rec"><p>打った所から <b class="n">${f(hyp(S.mark,p))}</b> ${un()}<br><span class="note">ボールの所で番手を選ぶと記録する</span></p><button id="mx">やめる</button></div><div class="chips">${P.clubs.map(([n])=>`<button data-n="${n}">${n}</button>`).join('')}</div>`}
+  else h=`<div class="rec"><p>${S.aim?'狙い点へ ':'おすすめ '}<b class="n">${c.n}</b>（${f(c.d*YD)}${P.own?'':'・仮'}）${c.k==='over'?'<br><span class="note">1打では届かない距離</span>':c.k==='soft'?'<br><span class="note">加減して打つ距離</span>':''}</p>${P.pins[key(o)]?'<button id="px">旗を消す</button>':''}<button id="shot">飛距離を測る</button></div>`;
+  const sc=b.querySelector('.chips')?.scrollLeft||0;b.innerHTML=h;const ch=b.querySelector('.chips');if(ch)ch.scrollLeft=sc;
+  if($('shot'))$('shot').onclick=()=>{$('msg').textContent='';if(S.pos)S.mark=[...S.pos];else $('msg').textContent='先に「GPSで測る」か「地図で立つ」で、打つ場所を決めてください。';ui();marks()};
+  if($('px'))$('px').onclick=()=>{delete P.pins[key(o)];ui();scene()};if($('mx'))$('mx').onclick=()=>{S.mark=null;ui();marks()};
+  b.querySelectorAll('.chips button').forEach(x=>x.onclick=()=>{const d=hyp(S.mark,S.pos)/YD;if(d<5){$('msg').textContent='まだほとんど動いていないので、記録しませんでした。';return}P.shots.push({c:x.dataset.n,d:Math.round(d),h:key(o),t:today()});note(`${x.dataset.n} ${f(d*YD)}${un()}を記録しました。`);S.mark=null;ui();marks()})}
+ else if(T==='h'){const R=hazards(o,p);b.innerHTML=R.length?'<div class="hz"><i style="visibility:hidden"></i><span>場所</span><span>手前まで</span><span>越える</span></div>'+R.map(h=>`<div class="hz"><i style="background:${h.z.t==='w'?'#2f86e0':'#f1ead6'}"></i><span>${h.pos}の${h.z.t==='w'?'池':'バンカー'}</span><b class="n">${f(h.a)}</b><b class="n">${f(h.b)}</b></div>`).join(''):'<p class="note">この先に、読み取れたバンカーと池はありません。</p>'}
+ else if(T==='e')prof(b,o,p);
+ else if(T==='s')score(b,o);
+ else{if(boxKey==='c'&&b.contains(document.activeElement))return;b.innerHTML=`<p class="note">自分の飛距離（ヤード）を入れると、おすすめの番手に使う。${P.own?'':'今は仮の値。'}</p>`+P.clubs.map(([n,d])=>{const a=avg(n);return`<div class="cl"><label for="c${n}">${n}</label><input id="c${n}" type="number" inputmode="numeric" min="10" max="400" value="${d}">${a?`<button data-n="${n}" data-d="${Math.round(a.v)}">実測 ${Math.round(a.v)}（${a.n}回）を使う</button>`:'<span class="note">実測なし</span>'}</div>`}).join('');
+  const set=(n,v)=>{if(!num(v,10,400))return false;P.clubs.find(c=>c[0]===n)[1]=Math.round(+v);P.own=true;save();marks();return true};b.querySelectorAll('input').forEach(i=>i.onchange=()=>{if(!set(i.id.slice(1),i.value))i.value=P.clubs.find(c=>c[0]===i.id.slice(1))[1]});b.querySelectorAll('.cl button').forEach(x=>x.onclick=()=>{set(x.dataset.n,x.dataset.d);$('c'+x.dataset.n).value=x.dataset.d})}
+ boxKey=T}
+// 高低グラフ: 今いる所からグリーンまで
+function prof(b,o,p){b.innerHTML='<svg id="prof" role="img" aria-label="グリーンまでの高低グラフ"></svg>';const s=$('prof'),w=s.clientWidth||340,h=118,R=rest(o,p),Q=dens(R,4),X=[0];for(let i=1;i<Q.length;i++)X.push(X[i-1]+hyp(Q[i-1],Q[i]));const L=X[X.length-1]||1,E=Q.map(q=>ele(...q)),z0=E[0],lo=Math.min(...E),hi=Math.max(...E),sp=Math.max(12,hi-lo),x=d=>12+d/L*(w-24),y=z=>88-(z-lo)/sp*56;let g='';
+ for(const m of hazards(o,p)){if(along(R,m.c).d>28)continue;const k=(m.z.t==='w'?m.z.p.filter(q=>along(R,q).d<28):m.z.p).map(q=>along(R,q).s);if(k.length)g+=`<rect x="${x(Math.min(...k)).toFixed(1)}" y="90" width="${Math.max(3,x(Math.max(...k))-x(Math.min(...k))).toFixed(1)}" height="7" fill="${m.z.t==='w'?'#2f86e0':'#d9b95a'}"/>`}
+ const st=(S.u==='yd'?YD:1)*(L>260?100:50);for(let d=st;d<L-st*.35;d+=st)g+=`<line x1="${x(d)}" x2="${x(d)}" y1="26" y2="97" stroke="var(--line)"/><text x="${x(d)}" y="114" text-anchor="middle">${f(d)}</text>`;
+ s.setAttribute('viewBox',`0 0 ${w} ${h}`);const dz=E[E.length-1]-z0,ihi=E.indexOf(hi),t=(z)=>(z>=0?'+':'−')+Math.abs(z).toFixed(0)+' m';
+ s.innerHTML=g+`<path d="M${x(0)} 89 L${Q.map((q,i)=>x(X[i]).toFixed(1)+' '+y(E[i]).toFixed(1)).join(' L')} L${x(L)} 89Z" fill="#5d9b4c" opacity=".55"/><path d="M${Q.map((q,i)=>x(X[i]).toFixed(1)+' '+y(E[i]).toFixed(1)).join(' L')}" fill="none" stroke="var(--ink)" stroke-width="2.5"/><circle cx="${x(0)}" cy="${y(z0)}" r="6" fill="#0b6cff" stroke="#fff" stroke-width="2"/><path d="M${x(L)} ${y(E[E.length-1])}v-22l-13 6l13 6" fill="#e02a1f" stroke="#e02a1f" stroke-width="2"/><text x="${w-28}" y="${Math.max(14,y(E[E.length-1])-14)}" text-anchor="end">グリーン ${t(dz)}</text>`+(hi-Math.max(z0,E[E.length-1])>2&&ihi>3&&x(X[ihi])<w-150?`<text x="${x(X[ihi])}" y="${Math.max(14,y(hi)-6)}" text-anchor="middle">途中 ${t(hi-z0)}</text>`:'')}
+// スコア
+const sc1=k=>P.score[k]||{},tot=c=>{let s=0,p=0,q=0,n=0;for(const o of holes)if(!c||o.c===c){const x=sc1(key(o));if(x.s){s+=x.s;p+=x.p||0;q+=o.par;n++}}return{s,p,n,d:s-q}},pm=d=>d>0?'+'+d:d===0?'±0':'−'+-d;let ask=false;
+function score(b,o){const k=key(o),x=sc1(k),c=tot(S.c),a=tot(),row=holes.filter(h=>h.c===S.c);
+ b.innerHTML=`<div class="two">${[['s','打数',x.s],['p','パット',x.p]].map(([i,t,v])=>`<div class="st"><span>${t}</span><button data-i="${i}" data-a="-1" aria-label="${t}を1減らす">−</button><b class="n">${v??'–'}</b><button data-i="${i}" data-a="1" aria-label="${t}を1増やす">＋</button></div>`).join('')}</div>
+ <table class="card"><tr>${row.map(h=>`<th class="${h===o?'on':''}">${h.h}</th>`).join('')}<th>計</th></tr><tr>${row.map(h=>`<td>${sc1(key(h)).s??''}</td>`).join('')}<td>${c.n?c.s:''}</td></tr></table>
+ <div class="rec"><p>${a.n?`${a.n}ホール <b class="n">${a.s}</b>（${pm(a.d)}）　パット ${a.p}`:'＋を押すと、そのホールのパーから始まる'}</p>${a.n?`<button id="fin">${ask?'もう一度押すと保存':'ラウンドを終える'}</button>`:''}</div>
+ ${P.hist.length?`<p class="note">これまで：${P.hist.slice(-4).reverse().map(h=>`${esc(h.t)}　${+h.n}ホール ${+h.s}（${pm(+h.d)}）`).join('<br>')}</p>`:''}`;
+ b.querySelectorAll('.st button').forEach(e=>e.onclick=()=>{ask=false;const i=e.dataset.i,d=+e.dataset.a,y={...x};if(i==='s'){y.s=y.s?y.s+d:d>0?o.par:undefined;if(y.s<1)y.s=undefined;if(y.s>25)y.s=25;if(!y.s)delete y.s;else if((y.p||0)>y.s)y.p=y.s}else{y.p=y.p===undefined?2:Math.max(0,Math.min(y.p+d,y.s||15))}P.score[k]=y;save();score(b,o);b.querySelector(`[data-i="${i}"][data-a="${d}"]`)?.focus()});
+ if($('fin'))$('fin').onclick=()=>{if(!ask){ask=true;score(b,o);$('fin').focus();return}ask=false;P.hist.push({t:today(),n:a.n,s:a.s,p:a.p,d:a.d});P.hist=P.hist.slice(-30);P.score={};save();note('ラウンドを保存し、スコアを空にしました。');score(b,o)}}
+
+function ui(){$('unit').textContent=un();$('unit').setAttribute('aria-label','距離の単位：'+un()+'。押すと切り替え');$('pick').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.c&&+b.dataset.h===S.h));$('gps').setAttribute('aria-pressed',S.mode==='gps');$('gps').textContent=S.mode==='gps'?(S.pos?'GPS測定中':'GPS待ち'):'GPSで測る';$('put').setAttribute('aria-pressed',S.put||S.mode==='put');document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tab));if(!live)save();nums()}
+function go(c,h){S.c=c;S.h=h;S.aim=null;ask=false;seen=false;if(S.mode==='put'){S.mode='tee';S.pos=null;S.mark=null}if(S.v==='all')S.v='hole';clear(G);ui();view(S.v)}
+const CK=['K','P','Q'],step=d=>{const i=CK.indexOf(S.c)*9+S.h-1,j=(i+d+27)%27;$('msg').textContent='';go(CK[j/9|0],j%9+1)},pick=v=>{$('pick').hidden=!v;$('hole').setAttribute('aria-expanded',v)};
+$('pick').innerHTML=CK.map(c=>`<h2>${CN[c]}</h2><div>${[1,2,3,4,5,6,7,8,9].map(h=>`<button data-c="${c}" data-h="${h}" aria-label="${CN[c]}${h}番">${h}</button>`).join('')}</div>`).join('');
+$('pick').querySelectorAll('button').forEach(b=>b.onclick=()=>{pick(false);$('msg').textContent='';go(b.dataset.c,+b.dataset.h)});$('hole').onclick=()=>pick($('pick').hidden);$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);addEventListener('keydown',e=>{if(e.key==='Escape')pick(false)});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;ask=false;$('box').scrollTop=0;refit=true;ui();marks()});
+document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>{if(b.dataset.v==='all'||b.dataset.v==='grn')S.aim=null;view(b.dataset.v);nums()});
 $('unit').onclick=()=>{S.u=S.u==='yd'?'m':'yd';ui()};
-$('put').onclick=()=>{$('msg').textContent='';if(S.put||S.mode==='put'){S.put=false;if(S.mode==='put'){S.mode='tee';S.pos=null;S.mark=null}}else{stop();S.put=true;S.aim=null;if(S.v==='eye'||S.v==='all')view('hole')}ui();marks()};
-$('shot').onclick=()=>{$('msg').textContent='';if(S.mark)S.mark=null;else if(S.pos)S.mark=[...S.pos];else $('msg').textContent='先に「GPSで測る」か「地図で立つ」で、打つ場所を決めてください。';ui();marks()};
+$('put').onclick=()=>{$('msg').textContent='';if(S.put||S.mode==='put'){S.put=false;if(S.mode==='put'){S.mode='tee';S.pos=null;S.mark=null}}else{stop();S.put=true;S.aim=null;if(S.v!=='hole'&&S.v!=='top')view('hole')}ui();marks()};
 // ── GPS
 let id=null,lock=null,first=true,moved=false,eyeAt=[1e9,0];
 const near=()=>{let b=null;for(const o of holes)for(const q of dens(o.line,8)){const d=hyp(q,S.pos)-(q===o.line[0]?1:0);if(!b||d<b.d)b={o,d}}return b};
@@ -140,8 +199,10 @@ const framed=()=>{try{return self!==top}catch(e){return true}};
 function bad(e){if(e&&e.code!==1&&S.pos)return;if(e&&e.code!==1){$('msg').textContent='GPSの電波を探しています。空の開けた場所で少し待ってください。';return}stop();$('msg').textContent=framed()?'この画面では位置情報が止められています。GPSは携帯用に公開したページで使えます。ここでは「地図で立つ」で距離を測れます。':'位置情報が許可されていません。ブラウザの設定でこのページの位置情報を「許可」にして、もう一度押してください。';ui();marks()}
 function fix(p){const q=en(p.coords.latitude,p.coords.longitude),d=Math.hypot(q[0],q[1]);
  if(q[0]<-720||q[0]>720||q[1]<-760||q[1]>840){S.pos=null;$('msg').textContent=`コースの外です（中心から約${d>=1000?(d/1000).toFixed(1)+' km':Math.round(d)+' m'}）。コースに入ると自動で測り始めます。`;ui();marks();return}
- $('msg').textContent='';const had=!!S.pos;if(!had||hyp(eyeAt,q)>5){eyeAt=q;moved=true}else moved=false;S.pos=q;S.acc=p.coords.accuracy;
- if(first){first=false;const b=near();if(b.d<45&&b.o!==cur()){S.c=b.o.c;S.h=b.o.h;S.aim=null;clear(G)}}ui();if(!had)view(S.v==='all'?'hole':S.v);else if(S.v==='eye'&&moved)view('eye');else marks()}
+ if(!S.pos)$('msg').textContent='';const had=!!S.pos;if(!had||hyp(eyeAt,q)>5){eyeAt=q;moved=true}else moved=false;S.pos=q;S.acc=p.coords.accuracy;
+ if(first){first=false;const b=near();if(b.d<45&&b.o!==cur()){S.c=b.o.c;S.h=b.o.h;S.aim=null;clear(G)}}
+ else{const o=cur(),t=holes.find(x=>x.c===S.c&&x.h===S.h+1);if(hyp(q,grn(o))<35)seen=true;else if(seen&&t&&hyp(q,t.line[0])<35){go(t.c,t.h);note(`${CN[t.c]}${t.h}番に切り替えました。`)}}
+ live=had;ui();live=false;if(!had)view(S.v==='all'?'hole':S.v);else if(S.v==='eye'&&moved)view('eye');else marks()}
 $('gps').onclick=()=>{$('msg').textContent='';if(id!==null){stop();ui();marks();return}if(!navigator.geolocation)return bad({code:1});S.put=false;S.mode='gps';S.pos=null;S.mark=null;S.aim=null;first=true;id=navigator.geolocation.watchPosition(fix,bad,{enableHighAccuracy:true,maximumAge:1000,timeout:20000});wake();ui();marks()};
 // ── タップ: 視線を地形に沿って進めて当たった所
 let dn=null,multi=false;const cv=rd.domElement;
@@ -149,8 +210,9 @@ cv.addEventListener('pointerdown',e=>{if(!e.isPrimary)multi=true;else{multi=fals
 cv.addEventListener('pointerup',e=>{if(!dn||multi||!e.isPrimary||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>8)return;const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*2-1,y=1-(e.clientY-b.top)/b.height*2;
  if(S.v==='all'){let k=null;for(const o of holes)for(const q of dens(o.line,12)){const s=V(...q,2).project(cam),d=Math.hypot((s.x-x)*b.width,(s.y-y)*b.height)/2;if(!k||d<k.d)k={o,d}}if(k.d<34)go(k.o.c,k.o.h);return}
  const r=new THREE.Vector3(x,y,.5).unproject(cam).sub(cam.position).normalize(),p=cam.position.clone();let hit=null,s=0;for(let i=0;i<4000&&s<5000;i++){const X=p.x+r.x*s,Y=p.y+r.y*s,q=-(p.z+r.z*s),inn=X>-720&&X<720&&q>-760&&q<840,h=inn?Y-wy(ele(X,q)):50;if(inn&&h<.15){hit=[X,q];break}s+=Math.max(.2,Math.min(12,h*.35))}
- if(!hit)return;if(S.put){S.pos=hit;S.mode='put';S.put=false}else if(S.mode==='put'&&S.mark)S.pos=hit;else S.aim=S.aim&&hyp(S.aim,hit)<6?null:hit;ui();marks()});
+ if(!hit)return;if(S.put){S.pos=hit;S.mode='put';S.put=false}else if(S.v==='grn'){const o=cur(),g=grn(o);if(hyp(hit,g)>rad(o,Math.atan2(hit[0]-g[0],hit[1]-g[1])))return;P.pins[key(o)]=hit.map(x=>Math.round(x*10)/10);scene()}else if(S.mode==='put'&&S.mark)S.pos=hit;else S.aim=S.aim&&hyp(S.aim,hit)<6?null:hit;ui();marks()});
 // 上の札と下の説明に隠れない範囲へ、ホールを収める
-const TOP=92,BOT=58,size=()=>{const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;uh=Math.max(120,h-TOP-BOT);rd.setSize(w,h);cam.aspect=w/uh;cam.setViewOffset(w,uh,0,-TOP,w,h);draw()};size();ui();view('hole');let lw=st.clientWidth;const ro=new ResizeObserver(()=>{size();if(st.clientWidth!==lw){lw=st.clientWidth;view(S.v)}});ro.observe(st);
+const TOP=30,BOT=52,size=()=>{const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;uh=Math.max(120,h-TOP-BOT);rd.setSize(w,h);cam.aspect=w/uh;cam.setViewOffset(w,uh,0,-TOP,w,h);draw()};size();ui();view('hole');let lw=st.clientWidth;const ro=new ResizeObserver(()=>{size();if(st.clientWidth!==lw||refit){lw=st.clientWidth;refit=false;view(S.v)}});ro.observe(st);
+if(!framed()&&location.protocol==='https:'&&location.hostname.endsWith('github.io')&&'serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});for(const [r,h] of[['manifest','manifest.webmanifest'],['apple-touch-icon','icon.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.append(l)}}
 document.fonts?.ready.then(()=>{tx.clear();scene()});
 }}</script></body></html>
